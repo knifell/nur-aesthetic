@@ -3,6 +3,24 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // Личное демо по ссылке: ?n=Название&p=телефон&a=адрес&w=whatsapp(996...)
+  const Q = new URLSearchParams(location.search);
+  // короткий вариант: ?d=base64url(JSON {n,p,a,w})
+  try {
+    const d = Q.get("d");
+    if (d) {
+      const bytes = Uint8Array.from(atob(d.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+      const o = JSON.parse(new TextDecoder().decode(bytes));
+      ["n", "p", "a", "w"].forEach((k) => { if (o[k]) Q.set(k, String(o[k])); });
+    }
+  } catch (e) { /* битая ссылка — показываем обычное демо */ }
+  const PERSONAL = Q.get("n");
+  if (PERSONAL) {
+    C.name = PERSONAL.slice(0, 60);
+    if (Q.get("p")) C.phone = Q.get("p").slice(0, 30);
+    if (Q.get("a")) { C.address = Q.get("a").slice(0, 120); C.mapQuery = /бишкек/i.test(C.address) ? C.address : "Бишкек, " + C.address; }
+    if (/^\d{10,15}$/.test(Q.get("w") || "")) C.whatsapp = Q.get("w");
+  }
   const money = (s) => s.price === 0 ? "Бесплатно" : (s.from ? "от " : "") + s.price.toLocaleString("ru-RU") + " " + C.currency;
 
   document.title = C.name + " — " + C.tagline;
@@ -75,6 +93,8 @@
     timesBox.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b));
   });
   renderTimes();
+
+  if (PERSONAL) $(".foot").innerHTML = `${esc(PERSONAL)} · демо-пример сайта, цены и тексты условные · <a href="https://knifell.github.io/ilyaz-web-portfolio/">сделано в портфолио</a>`;
 
   $("[data-book]").addEventListener("submit", (e) => {
     e.preventDefault();
