@@ -7,7 +7,7 @@
   <meta name="description" content="Демо-сайт студии лазерной эпиляции и косметологии: процедуры, цены, мастера и онлайн-запись в WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js"></script>
 </head>
@@ -29,18 +29,8 @@
         <p data-hero-text></p>
         <a class="btn" href="#book">Записаться со скидкой</a>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 400 440">
-          <defs>
-            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d9cf"/><stop offset="1" stop-color="#d9a593"/></linearGradient>
-            <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5b2a43"/><stop offset="1" stop-color="#8a4a68"/></linearGradient>
-          </defs>
-          <path class="blob" fill="url(#g1)" d="M210 30c80 0 160 60 160 160s-60 220-170 220S30 330 40 220 130 30 210 30z"/>
-          <path class="arch" fill="url(#g2)" d="M120 400V220a80 80 0 0 1 160 0v180z"/>
-          <circle cx="200" cy="215" r="34" fill="#f7ece6"/>
-          <path d="M150 320h100M150 350h70" stroke="#f3d9cf" stroke-width="8" stroke-linecap="round"/>
-          <g class="beam"><path d="M318 70l-60 60" stroke="#c99a5b" stroke-width="5" stroke-linecap="round"/><circle cx="324" cy="64" r="10" fill="#c99a5b"/></g>
-        </svg>
+      <div class="hero-art">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=75" srcset="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=72 700w, https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=75 1100w" sizes="(min-width: 900px) 50vw, 100vw" alt="Уходовая процедура для лица" fetchpriority="high">
       </div>
     </section>
 
@@ -49,6 +39,12 @@
     <section id="services" class="block">
       <h2 data-label="services">Услуги и цены</h2>
       <div class="services" data-services></div>
+    </section>
+
+    <section class="gallery" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy">
     </section>
 
     <section id="doctors" class="block">
